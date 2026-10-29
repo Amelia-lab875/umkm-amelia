@@ -3,40 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amelia Cake</title>
+<title>Beranda - Oleh-Oleh Ketapang</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
 </head>
-<body class="bg-[#FFF5F7]">
+<body class="bg-[#fafafa] dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 transition duration-300">
 
-<header class="bg-white/80 backdrop-blur p-4 flex justify-between items-center shadow-sm sticky top-0">
-<h1 class="text-[#E89BA8] font-bold text-xl tracking-widest">AMELIA CAKE</h1>
-<button class="bg-[#FFD6DC] text-[#8B4A56] px-5 py-1.5 rounded-full text-sm font-medium">Dark</button>
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-black text-white px-3 py-1 rounded text-xs z-[100]">Skip to content</a>
+
+<header class="flex justify-between items-center px-6 md:px-10 py-5 bg-white dark:bg-zinc-800 border-b sticky top-0 z-50 shadow-sm">
+  <h1 class="font-bold tracking-widest text-sm">OLEH-OLEH KETAPANG</h1>
+  <nav class="flex gap-3 items-center">
+    <a href="index.html" class="text-xs bg-black dark:bg-white text-white dark:text-black px-4 py-1.5 rounded-full">Beranda</a>
+    <a href="katalog.html" class="text-xs border px-4 py-1.5 rounded-full">Katalog</a>
+    <button onclick="document.documentElement.classList.toggle('dark')" class="border rounded-full px-3 py-1.5 text-xs">🌙</button>
+  </nav>
 </header>
 
-<section class="bg-[#FFD6DC] text-[#8B4A56] text-center py-20 m-4 rounded-[2rem]">
-<h2 class="text-4xl font-bold">Amelia Cake</h2>
-<p class="mt-3 opacity-80">Manis, Lembut, Fresh</p>
-<button class="bg-white text-[#E89BA8] px-8 py-2.5 rounded-full mt-6 shadow-sm font-medium">Pesan WA</button>
-</section>
+<main id="main" class="max-w-[900px] mx-auto px-6 md:px-8">
 
-<section class="grid grid-cols-1 md:grid-cols-3 gap-5 p-5">
-<div class="bg-white p-8 rounded-[1.5rem] shadow-sm border border-pink-100 text-center">
-<h3 class="font-bold text-[#8B4A56]">Strawberry Cake</h3>
-<p class="text-[#E89BA8] mt-1">Rp 35k</p>
-</div>
-<div class="bg-white p-8 rounded-[1.5rem] shadow-sm border border-pink-100 text-center">
-<h3 class="font-bold text-[#8B4A56]">Choco Cake</h3>
-<p class="text-[#E89BA8] mt-1">Rp 40k</p>
-</div>
-<div class="bg-white p-8 rounded-[1.5rem] shadow-sm border border-pink-100 text-center">
-<h3 class="font-bold text-[#8B4A56]">Cupcake</h3>
-<p class="text-[#E89BA8] mt-1">Rp 25k</p>
-</div>
-</section>
 
-<footer class="bg-[#E89BA8] text-white text-center py-5 mt-6 rounded-t-[1.5rem]">
-<p class="text-sm opacity-90">Copyright 2026 Amelia Cake</p>
-</footer>
+  <section class="bg-white dark:bg-zinc-800 border rounded-[32px] px-8 py-20 md:py-28 mt-12 md:mt-20 shadow-sm text-center">
+    <h2 class="text-4xl md:text-5xl font-bold leading-tight">Selamat Datang di<br>Oleh-Oleh Ketapang</h2>
+    <p class="text-sm mt-6 opacity-70 max-w-xl mx-auto leading-relaxed">Pusat Jajanan Lokal, Oleh-Oleh Khas, Tanpa Pengawet<br>Asli dari Ketapang, Kalimantan Barat.<br>Dibuat dengan resep tradisional.</p>
+    <div class="mt-10 flex gap-4 justify-center">
+      <a href="katalog.html" class="px-7 py-3 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm transition hover:scale-105">Lihat Katalog 5 Produk →</a>
+      <a href="https://wa.me/6281234567890" class="px-7 py-3 rounded-full border text-sm transition hover:scale-105">Pesan WA</a>
+    </div>
+  </section>
 
+  <!-- FORM  -->
+  <section class="bg-white dark:bg-zinc-800 border rounded-[24px] p-8 md:p-10 mt-16 mb-20 shadow-sm">
+    <h2 class="font-bold text-base">Hubungi / Pesan Tempat</h2>
+    <p class="text-xs opacity-60 mt-1 mb-6">Isi form di bawah untuk pemesanan</p>
+    <form class="border rounded-xl p-6 max-w-md bg-gray-50 dark:bg-zinc-700/50 space-y-4">
+      <div>
+        <label for="nama" class="text-[11px]">Nama Lengkap *</label>
+        <input id="nama" name="nama" type="text" required class="mt-1 w-full border rounded-lg p-2.5 text-sm dark:bg-zinc-800">
+      </div>
+      <div>
+        <label for="email" class="text-[11px]">Email *</label>
+        <input id="email" name="email" type="email" required class="mt-1 w-full border rounded-lg p-2.5 text-sm dark:bg-zinc-800">
+      </div>
+      <div>
+        <label for="pesan" class="text-[11px]">Pesan / Catatan *</label>
+        <textarea id="pesan" name="pesan" required class="mt-1 w-full border rounded-lg p-2.5 text-sm h-28 dark:bg-zinc-800"></textarea>
+      </div>
+      <button type="submit" class="bg-black dark:bg-white text-white dark:text-black text-sm px-4 py-2.5 rounded-lg w-full transition hover:scale-[1.02]">Kirim Pesan</button>
+    </form>
+  </section>
+
+</main>
+
+<footer class="text-center text-[10px] text-gray-400 pb-10">© 2026 Oleh-Oleh Ketapang</footer>
 </body>
 </html>
