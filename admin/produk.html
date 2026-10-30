@@ -25,22 +25,54 @@
       <table class="w-full text-left">
         <thead class="bg-gray-50">
           <tr>
-            <th class="p-3">Nama <span class="sr-only">nama produk</span></th>
+            <th class="p-3">Nama</th>
             <th class="p-3">Harga</th>
             <th class="p-3">Status</th>
             <th class="p-3">Aksi</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="border-t"><td class="p-3">Keripik Pisang</td><td class="p-3">Rp 25.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Aktif</span></td><td class="p-3"><a href="edit-produk.html" class="text-blue-600 mr-2">Edit</a> <button class="text-red-600">Hapus</button></td></tr>
-          <tr class="border-t"><td class="p-3">Kue Lapis Legit</td><td class="p-3">Rp 35.000</td><td class="p-3"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Draft</span></td><td class="p-3"><a href="edit-produk.html" class="text-blue-600 mr-2">Edit</a> <button class="text-red-600">Hapus</button></td></tr>
-          <tr class="border-t"><td class="p-3">Sambal Pedas</td><td class="p-3">Rp 20.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Aktif</span></td><td class="p-3"><a href="edit-produk.html" class="text-blue-600 mr-2">Edit</a> <button class="text-red-600">Hapus</button></td></tr>
-          <tr class="border-t"><td class="p-3">Amplang</td><td class="p-3">Rp 30.000</td><td class="p-3"><span class="bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs">Habis</span></td><td class="p-3"><a href="edit-produk.html" class="text-blue-600 mr-2">Edit</a> <button class="text-red-600">Hapus</button></td></tr>
-          <tr class="border-t"><td class="p-3">Stik Bawang</td><td class="p-3">Rp 15.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Aktif</span></td><td class="p-3"><a href="edit-produk.html" class="text-blue-600 mr-2">Edit</a> <button class="text-red-600">Hapus</button></td></tr>
+          <tbody>
+<tr class="border-t"><td class="p-3">Keripik Pisang</td><td class="p-3">Rp 25.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Tersedia</span></td><td class="p-3"><button onclick="bukaEdit(this)" class="bg-blue-500 text-white px-3 py-1 rounded">Edit</button> <button onclick="bukaModal(this)" class="bg-red-500 text-white px-3 py-1 rounded">Hapus</button></td></tr>
+<tr class="border-t"><td class="p-3">Kue Lapis Legit</td><td class="p-3">Rp 35.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Tersedia</span></td><td class="p-3"><button onclick="bukaEdit(this)" class="bg-blue-500 text-white px-3 py-1 rounded">Edit</button> <button onclick="bukaModal(this)" class="bg-red-500 text-white px-3 py-1 rounded">Hapus</button></td></tr>
+<tr class="border-t"><td class="p-3">Sambal Pedas</td><td class="p-3">Rp 20.000</td><td class="p-3"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Habis</span></td><td class="p-3"><button onclick="bukaEdit(this)" class="bg-blue-500 text-white px-3 py-1 rounded">Edit</button> <button onclick="bukaModal(this)" class="bg-red-500 text-white px-3 py-1 rounded">Hapus</button></td></tr>
+<tr class="border-t"><td class="p-3">Amplang</td><td class="p-3">Rp 30.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Tersedia</span></td><td class="p-3"><button onclick="bukaEdit(this)" class="bg-blue-500 text-white px-3 py-1 rounded">Edit</button> <button onclick="bukaModal(this)" class="bg-red-500 text-white px-3 py-1 rounded">Hapus</button></td></tr>
+<tr class="border-t"><td class="p-3">Stik Bawang</td><td class="p-3">Rp 15.000</td><td class="p-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Tersedia</span></td><td class="p-3"><button onclick="bukaEdit(this)" class="bg-blue-500 text-white px-3 py-1 rounded">Edit</button> <button onclick="bukaModal(this)" class="bg-red-500 text-white px-3 py-1 rounded">Hapus</button></td></tr>
+</tbody>
         </tbody>
       </table>
     </div>
   </main>
 </div>
+
+<!-- Modal Hapus -->
+<div id="modalHapus" class="hidden fixed inset-0 bg-black bg-opacity-50 justify-center items-center z-50">
+<div class="bg-white p-6 rounded text-center"><p class="font-bold mb-4">Yakin mau hapus?</p><button onclick="hapusYa()" class="bg-red-500 text-white px-4 py-2 rounded mr-2">Ya</button><button onclick="tutupModal()" class="bg-gray-400 text-white px-4 py-2 rounded">Batal</button></div>
+</div>
+
+<!-- Modal Edit -->
+<div id="modalEdit" class="hidden fixed inset-0 bg-black bg-opacity-50 justify-center items-center z-50">
+<div class="bg-white p-6 rounded w-96">
+<p class="font-bold mb-3">Edit Produk</p>
+<input id="editNama" class="w-full border p-2 rounded mb-3" placeholder="Nama Produk">
+<input id="editHarga" class="w-full border p-2 rounded mb-4" placeholder="Harga">
+<div class="flex gap-2 justify-end">
+<button onclick="simpanEdit()" class="bg-blue-500 text-white px-4 py-2 rounded">Simpan</button>
+<button onclick="tutupEdit()" class="bg-gray-400 text-white px-4 py-2 rounded">Batal</button>
+</div>
+</div>
+</div>
+
+<script>
+let barisHapus=null;
+let barisEdit=null;
+function bukaModal(btn){barisHapus=btn.closest("tr");let m=document.getElementById("modalHapus");m.classList.remove("hidden");m.classList.add("flex");}
+function tutupModal(){let m=document.getElementById("modalHapus");m.classList.remove("flex");m.classList.add("hidden");}
+function hapusYa(){if(barisHapus) barisHapus.remove();tutupModal();}
+function bukaEdit(btn){barisEdit=btn.closest("tr");document.getElementById("editNama").value=barisEdit.cells[0].innerText;document.getElementById("editHarga").value=barisEdit.cells[1].innerText;let m=document.getElementById("modalEdit");m.classList.remove("hidden");m.classList.add("flex");}
+function tutupEdit(){let m=document.getElementById("modalEdit");m.classList.remove("flex");m.classList.add("hidden");}
+function simpanEdit(){barisEdit.cells[0].innerText=document.getElementById("editNama").value;barisEdit.cells[1].innerText=document.getElementById("editHarga").value;tutupEdit();}
+</script>
+
 </body>
 </html>

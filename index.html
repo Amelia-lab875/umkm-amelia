@@ -79,5 +79,34 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 </script>
+   <script src="assets/js/main.js"></script>
+  <div style="max-width:600px; margin:20px auto; padding:15px;">
+  <h3>FAQ - Tanya Jawab</h3>
+
+  <button onclick="bukaFAQ(0)" style="width:100%; padding:12px; text-align:left; background:#f5f5f5; margin-top:10px;">1. Jual apa aja?</button>
+  <div id="jawab0" style="display:none; padding:12px; border:1px solid #ddd; background:white;">Jual keripik pisang, kue lapis, stik bawang dan lainnya.</div>
+
+  <button onclick="bukaFAQ(1)" style="width:100%; padding:12px; text-align:left; background:#f5f5f5; margin-top:10px;">2. Cara pesannya gimana?</button>
+  <div id="jawab1" style="display:none; padding:12px; border:1px solid #ddd; background:white;">Chat WA admin</div>
+
+  <button onclick="bukaFAQ(2)" style="width:100%; padding:12px; text-align:left; background:#f5f5f5; margin-top:10px;">3. Bisa kirim luar Ketapang?</button>
+  <div id="jawab2" style="display:none; padding:12px; border:1px solid #ddd; background:white;">Bisa dong! Kirim ke Pontianak & seluruh Indonesia via JNE/J&T</div>
+</div>
+
+<script>
+function bukaFAQ(no) {
+  var x = document.getElementById("jawab" + no);
+  if (x.style.display === "none") {
+    x.style.display = "block";
+  } else {
+    x.style.display = "none";
+  }
+}
+</script>
 </body>
+</div>
+
+</body>
+</body>
+  <script src="assets/js/main.js"></script>
 </html>
