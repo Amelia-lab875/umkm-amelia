@@ -1,67 +1,59 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // DARK MODE
-  const btnDarkList = document.querySelectorAll("#btn-darkmode");
-  if (localStorage.getItem("dark") === "true") document.documentElement.classList.add("dark");
-  btnDarkList.forEach(btn => btn.addEventListener("click", () => {
-    document.documentElement.classList.toggle("dark");
-    localStorage.setItem("dark", document.documentElement.classList.contains("dark"));
-  }));
+let dataProduk = [];
 
-  // MENU MOBILE - garis tiga
-  const btnMenu = document.getElementById("btn-menu");
-  const menuMobile = document.getElementById("menu-mobile");
-  if (btnMenu && menuMobile) {
-    btnMenu.addEventListener('click', () => menuMobile.classList.toggle("hidden"));
+async function loadProduk() {
+  try {
+   const res = await fetch('assets/js/produk.json');
+dataProduk = await res.json();
+    render(dataProduk);
+  } catch (error) {
+    document.getElementById('katalog').innerHTML = '<p>Gagal memuat produk. Jalankan lewat localhost / Live Server ya.</p>';
   }
+}
 
-  // MODAL
-  const modal = document.getElementById("modal-galeri");
-  const btnTutup = document.getElementById("btn-tutup");
-  function tutupModal(){ if(modal) modal.classList.add("hidden"); }
-  if (btnTutup) btnTutup.addEventListener("click", tutupModal);
-  if (modal) modal.addEventListener("click", e => { if(e.target===modal) tutupModal(); });
-  document.querySelectorAll("[data-produk]").forEach(card => {
-    card.addEventListener("click", () => {
-      document.getElementById("modal-nama").textContent = card.dataset.nama;
-      document.getElementById("modal-harga").textContent = card.dataset.harga;
-      document.getElementById("modal-gambar").src = card.dataset.gambar;
-      modal.classList.remove("hidden");
-    });
+function render(list) {
+  const container = document.getElementById('katalog');
+  container.innerHTML = "";
+  document.getElementById('jumlah').textContent = `Menampilkan ${list.length} dari ${dataProduk.length} produk`;
+
+  list.forEach(p => {
+    container.innerHTML += `
+    <article class="bg-white border rounded-xl p-3">
+      <img src="${p.gambar}" class="h-48 w-full object-cover rounded-lg">
+      <h3 class="font-bold text-sm mt-3">${p.nama}</h3>
+      <p class="text-xs opacity-60 mt-1">${p.harga} - ${p.deskripsi}</p>
+    </article>`;
   });
+}
 
-  // TAB
-  const btnTabs = document.querySelectorAll("[data-tab]");
-  const isiTabs = document.querySelectorAll("[data-tab-content]");
-  btnTabs.forEach(btn => btn.addEventListener("click", () => {
-    isiTabs.forEach(c => c.classList.add("hidden"));
-    document.querySelector(`[data-tab-content="${btn.dataset.tab}"]`)?.classList.remove("hidden");
-    btnTabs.forEach(b => b.classList.remove("bg-black","text-white"));
-    btn.classList.add("bg-black","text-white");
-  }));
+function olahData() {
+  const kata = document.getElementById('search').value.toLowerCase();
+  const kategori = document.querySelector('.filter-btn.active')?.dataset.filter || 'semua';
+  const urut = document.getElementById('sort').value;
 
-  // ACCORDION EKSKLUSIF
-  document.querySelectorAll("[data-accordion]").forEach(acc => {
-    acc.addEventListener("click", () => {
-      const content = acc.nextElementSibling;
-      const isHidden = content.classList.contains("hidden");
-      document.querySelectorAll("[data-accordion-content]").forEach(c => c.classList.add("hidden"));
-      if (isHidden) content.classList.remove("hidden");
-    });
-  });
+  let hasil = dataProduk.filter(p => p.nama.toLowerCase().includes(kata));
+  if (kategori !== 'semua') hasil = hasil.filter(p => p.kategori === kategori);
+  if (urut === 'murah') hasil = [...hasil].sort((a,b) => a.hargaAngka - b.hargaAngka);
+  if (urut === 'mahal') hasil = [...hasil].sort((a,b) => b.hargaAngka - a.hargaAngka);
+  render(hasil);
+}
 
-  // BACK TO TOP
-  const btnAtas = document.getElementById('btn-atas');
-  if (btnAtas) {
-    window.addEventListener('scroll', () => btnAtas.style.display = window.scrollY > 300 ? 'block' : 'none');
-    btnAtas.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-
-  // SALIN WA
-  const btnSalin = document.querySelector("[data-copy-wa]");
-  if (btnSalin) btnSalin.addEventListener("click", () => {
-    navigator.clipboard.writeText(document.getElementById("nomorWA").textContent);
-    const p = document.getElementById("pesanSalin");
-    p.style.display = "inline";
-    setTimeout(()=> p.style.display="none", 2000);
+document.getElementById('search').addEventListener('input', olahData);
+document.getElementById('sort').addEventListener('change', olahData);
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    olahData();
   });
 });
+
+loadProduk();
+
+// Hamburger menu
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+}
