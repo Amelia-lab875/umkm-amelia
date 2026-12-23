@@ -1,16 +1,27 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kontak - Oleh-Oleh Ketapang</title><script src="https://cdn.tailwindcss.com"></script><script>tailwind.config={darkMode:'class'}</script></head>
 <body class="bg-[#fafafa] dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100">
-<header class="flex justify-between items-center px-6 md:px-10 py-5 bg-white dark:bg-zinc-800 border-b sticky top-0">
-<h1 class="font-bold tracking-widest text-sm">OLEH-OLEH KETAPANG</h1>
-<nav class="flex gap-3 text-xs"><a href="index.html">Beranda</a><a href="katalog.html">Katalog</a><a href="detail.html">Detail</a><a href="tentang.html">Tentang</a><a href="kontak.html" class="font-bold text-amber-600">Kontak</a></nav>
+<header class="flex justify-between items-center px-6 md:px-10 py-5 bg-white dark:bg-zinc-800 border-b sticky top-0 z-50">
+  <h1 class="font-bold tracking-widest text-sm">OLEH-OLEH KETAPANG</h1>
+  <div class="flex gap-2 items-center">
+    <button id="btn-darkmode" class="border rounded-full px-3 py-1 text-xs">&#127769;/&#9728;</button>
+    <button id="btn-menu" class="border rounded-md p-2 flex flex-col gap-1">
+      <span class="block w-5 h-[2px] bg-current"></span>
+      <span class="block w-5 h-[2px] bg-current"></span>
+      <span class="block w-5 h-[2px] bg-current"></span>
+    </button>
+  </div>
 </header>
-<main class="max-w-[900px] mx-auto px-6 mt-12">
-<div class="bg-white dark:bg-zinc-800 border rounded-[32px] p-8">
-<h1 class="text-3xl font-bold">Hubungi Kami</h1>
-<p class="text-sm mt-4">📍 Jl. Agus Salim No.10, Ketapang, Kalbar</p>
-<p class="text-sm mt-2">📱 WA: 0895-3441-30204</p>
-<a href="https://wa.me/6282123456789" class="block text-center mt-6 px-7 py-3 rounded-full bg-green-600 text-white text-sm">Chat WA - CTA Pattern</a>
+
+<div id="menu-mobile" class="hidden bg-white dark:bg-zinc-800 border-b px-6 py-4 shadow-md sticky top-[73px] z-40">
+  <a href="index.html" class="block py-2 text-sm">Beranda</a>
+  <a href="katalog.html" class="block py-2 text-sm">Katalog</a>
+  <a href="detail.html" class="block py-2 text-sm">Detail</a>
+  <a href="tentang.html" class="block py-2 text-sm">Tentang</a>
+  <a href="kontak.html" class="block py-2 text-sm">Kontak</a>
 </div>
-</main>
-<footer class="text-center text-[10px] text-gray-400 pb-10">© 2026 Oleh-Oleh Ketapang</footer>
+<main class="max-w-[900px] mx-auto px-6 mt-12"><div class="bg-white dark:bg-zinc-800 border rounded-[32px] p-8"><h1 class="text-3xl font-bold">Hubungi Kami</h1><p class="text-sm mt-4">&#128205; Jl. Agus Salim No.10, Ketapang, Kalbar</p>
+<div class="mt-4 flex items-center gap-2 bg-gray-50 dark:bg-zinc-700 p-3 rounded-lg"><span>WA:</span><span id="nomorWA" class="font-bold">0895-3441-30204</span><button data-copy-wa class="bg-green-500 text-white px-3 py-1 rounded-full text-xs">Salin</button><span id="pesanSalin" style="display:none; color:green; font-size:12px;">&#10003; disalin!</span></div>
+<a href="https://wa.me/62895344130204" class="block text-center mt-6 px-7 py-3 rounded-full bg-green-600 text-white text-sm">Chat WA</a></div></main>
+<footer class="text-center text-[10px] text-gray-400 py-10">© 2026 Oleh-Oleh Ketapang</footer>
+<script src="assets/js/main.js"></script>
 </body></html>

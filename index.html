@@ -8,105 +8,70 @@
 <script>tailwind.config={darkMode:'class'}</script>
 </head>
 <body class="bg-[#fafafa] dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 transition duration-300">
-
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-black text-white px-3 py-1 rounded text-xs z-[100]">Skip to content</a>
 
 <header class="flex justify-between items-center px-6 md:px-10 py-5 bg-white dark:bg-zinc-800 border-b sticky top-0 z-50">
   <h1 class="font-bold tracking-widest text-sm">OLEH-OLEH KETAPANG</h1>
-  <nav class="flex gap-3 text-xs items-center">
-    <a href="index.html" class="bg-black text-white px-3 py-1.5 rounded-full">Beranda</a>
-    <a href="katalog.html">Katalog</a>
-    <a href="detail.html">Detail</a>
-    <a href="tentang.html">Tentang</a>
-    <a href="kontak.html">Kontak</a>
-    <button onclick="document.documentElement.classList.toggle('dark')" class="border rounded-full px-2 py-1">🌙</button>
-  </nav>
+  <div class="flex gap-2 items-center">
+    <button id="btn-darkmode" class="border rounded-full px-3 py-1 text-xs">&#127769;/&#9728;</button>
+    <button id="btn-menu" class="border rounded-md p-2 flex flex-col gap-1">
+      <span class="block w-5 h-[2px] bg-current"></span>
+      <span class="block w-5 h-[2px] bg-current"></span>
+      <span class="block w-5 h-[2px] bg-current"></span>
+    </button>
+  </div>
 </header>
 
+<div id="menu-mobile" class="hidden bg-white dark:bg-zinc-800 border-b px-6 py-4 shadow-md sticky top-[73px] z-40">
+  <a href="index.html" class="block py-2 text-sm">Beranda</a>
+  <a href="katalog.html" class="block py-2 text-sm">Katalog</a>
+  <a href="detail.html" class="block py-2 text-sm">Detail</a>
+  <a href="tentang.html" class="block py-2 text-sm">Tentang</a>
+  <a href="kontak.html" class="block py-2 text-sm">Kontak</a>
+</div>
+
+<div id="menu-mobile" class="hidden md:hidden bg-white dark:bg-zinc-800 border-b px-6 py-4 shadow-md sticky top-[73px] z-40">
+  <a href="index.html" class="block py-2 text-sm font-bold">Beranda</a>
+  <a href="katalog.html" class="block py-2 text-sm">Katalog</a>
+  <a href="detail.html" class="block py-2 text-sm">Detail</a>
+  <a href="tentang.html" class="block py-2 text-sm">Tentang</a>
+  <a href="kontak.html" class="block py-2 text-sm">Kontak</a>
+</div>
+
 <main id="main" class="max-w-[900px] mx-auto px-6 md:px-8">
-
-
   <section class="bg-white dark:bg-zinc-800 border rounded-[32px] px-8 py-20 md:py-28 mt-12 md:mt-20 shadow-sm text-center">
     <h2 class="text-4xl md:text-5xl font-bold leading-tight">Selamat Datang di<br>Oleh-Oleh Ketapang</h2>
     <p class="text-sm mt-6 opacity-70 max-w-xl mx-auto leading-relaxed">Pusat Jajanan Lokal, Oleh-Oleh Khas, Tanpa Pengawet<br>Asli dari Ketapang, Kalimantan Barat.<br>Dibuat dengan resep tradisional.</p>
     <div class="mt-10 flex gap-4 justify-center">
-      <a href="katalog.html" class="px-7 py-3 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm transition hover:scale-105">Lihat Katalog 5 Produk →</a>
-      <a href="https://wa.me/6281234567890" class="px-7 py-3 rounded-full border text-sm transition hover:scale-105">Pesan WA</a>
+      <a href="katalog.html" class="px-7 py-3 rounded-full bg-black dark:bg-white text-white dark:text-black text-sm">Lihat Katalog 5 Produk &#8594;</a>
+      <a href="https://wa.me/6281234567890" class="px-7 py-3 rounded-full border text-sm">Pesan WA</a>
     </div>
   </section>
 
-  <!-- FORM  -->
-  <section class="bg-white dark:bg-zinc-800 border rounded-[24px] p-8 md:p-10 mt-16 mb-20 shadow-sm">
+  <section class="bg-white dark:bg-zinc-800 border rounded-[24px] p-8 md:p-10 mt-16 shadow-sm">
     <h2 class="font-bold text-base">Hubungi / Pesan Tempat</h2>
     <p class="text-xs opacity-60 mt-1 mb-6">Isi form di bawah untuk pemesanan</p>
     <form class="border rounded-xl p-6 max-w-md bg-gray-50 dark:bg-zinc-700/50 space-y-4">
-      <div>
-        <label for="nama" class="text-[11px]">Nama Lengkap *</label>
-        <input id="nama" name="nama" type="text" required class="mt-1 w-full border rounded-lg p-2.5 text-sm dark:bg-zinc-800">
-      </div>
-      <div>
-        <label for="email" class="text-[11px]">Email *</label>
-        <input id="email" name="email" type="email" required class="mt-1 w-full border rounded-lg p-2.5 text-sm dark:bg-zinc-800">
-      </div>
-      <div>
-        <label for="pesan" class="text-[11px]">Pesan / Catatan *</label>
-        <textarea id="pesan" name="pesan" required class="mt-1 w-full border rounded-lg p-2.5 text-sm h-28 dark:bg-zinc-800"></textarea>
-      </div>
-      <button type="submit" class="bg-black dark:bg-white text-white dark:text-black text-sm px-4 py-2.5 rounded-lg w-full transition hover:scale-[1.02]">Kirim Pesan</button>
+      <div><label class="text-[11px]">Nama Lengkap *</label><input type="text" required class="mt-1 w-full border rounded-lg p-2.5 text-sm dark:bg-zinc-800"></div>
+      <div><label class="text-[11px]">Email *</label><input type="email" required class="mt-1 w-full border rounded-lg p-2.5 text-sm dark:bg-zinc-800"></div>
+      <div><label class="text-[11px]">Pesan / Catatan *</label><textarea required class="mt-1 w-full border rounded-lg p-2.5 text-sm h-28 dark:bg-zinc-800"></textarea></div>
+      <button type="submit" class="bg-black dark:bg-white text-white dark:text-black text-sm px-4 py-2.5 rounded-lg w-full">Kirim Pesan</button>
     </form>
   </section>
 
+  <section class="max-w-[600px] mx-auto my-10 p-4">
+    <h3 class="font-bold">FAQ - Tanya Jawab</h3>
+    <button data-accordion class="w-full p-3 text-left bg-gray-100 dark:bg-zinc-700 mt-2 rounded">1. Jual apa aja?</button>
+    <div data-accordion-content class="hidden p-3 border bg-white dark:bg-zinc-800 rounded">Jual keripik pisang, kue lapis, stik bawang dan lainnya.</div>
+    <button data-accordion class="w-full p-3 text-left bg-gray-100 dark:bg-zinc-700 mt-2 rounded">2. Cara pesannya gimana?</button>
+    <div data-accordion-content class="hidden p-3 border bg-white dark:bg-zinc-800 rounded">Chat WA admin</div>
+    <button data-accordion class="w-full p-3 text-left bg-gray-100 dark:bg-zinc-700 mt-2 rounded">3. Bisa kirim luar Ketapang?</button>
+    <div data-accordion-content class="hidden p-3 border bg-white dark:bg-zinc-800 rounded">Bisa dong! Kirim ke Pontianak & seluruh Indonesia via JNE/J&T</div>
+  </section>
 </main>
 
 <footer class="text-center text-[10px] text-gray-400 pb-10">© 2026 Oleh-Oleh Ketapang</footer>
-<!-- FITUR MINGGU 7: Tombol Kembali ke Atas -->
-<button id="btn-atas" style="display:none; position:fixed; bottom:20px; right:20px; background:#2563eb; color:white; border:none; border-radius:50%; width:50px; height:50px; font-size:20px; cursor:pointer; z-index:99;">↑</button>
-
-<script>
-  const btnAtas = document.getElementById('btn-atas');
-  
-  // Munculin tombol kalau scroll udah jauh
-  window.addEventListener('scroll', () => {
-    if(window.scrollY > 300) {
-      btnAtas.style.display = 'block';
-    } else {
-      btnAtas.style.display = 'none';
-    }
-  });
-
-  // diklik, balik ke atas dengan halus
-  btnAtas.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-</script>
-   <script src="assets/js/main.js"></script>
-  <div style="max-width:600px; margin:20px auto; padding:15px;">
-  <h3>FAQ - Tanya Jawab</h3>
-
-  <button onclick="bukaFAQ(0)" style="width:100%; padding:12px; text-align:left; background:#f5f5f5; margin-top:10px;">1. Jual apa aja?</button>
-  <div id="jawab0" style="display:none; padding:12px; border:1px solid #ddd; background:white;">Jual keripik pisang, kue lapis, stik bawang dan lainnya.</div>
-
-  <button onclick="bukaFAQ(1)" style="width:100%; padding:12px; text-align:left; background:#f5f5f5; margin-top:10px;">2. Cara pesannya gimana?</button>
-  <div id="jawab1" style="display:none; padding:12px; border:1px solid #ddd; background:white;">Chat WA admin</div>
-
-  <button onclick="bukaFAQ(2)" style="width:100%; padding:12px; text-align:left; background:#f5f5f5; margin-top:10px;">3. Bisa kirim luar Ketapang?</button>
-  <div id="jawab2" style="display:none; padding:12px; border:1px solid #ddd; background:white;">Bisa dong! Kirim ke Pontianak & seluruh Indonesia via JNE/J&T</div>
-</div>
-
-<script>
-function bukaFAQ(no) {
-  var x = document.getElementById("jawab" + no);
-  if (x.style.display === "none") {
-    x.style.display = "block";
-  } else {
-    x.style.display = "none";
-  }
-}
-</script>
+<button id="btn-atas" style="display:none; position:fixed; bottom:20px; right:20px; background:#2563eb; color:white; border:none; border-radius:50%; width:50px; height:50px; font-size:20px; cursor:pointer; z-index:99;">&#8593;</button>
+<script src="assets/js/main.js"></script>
 </body>
-</div>
-
-</body>
-</body>
-  <script src="assets/js/main.js"></script>
 </html>
