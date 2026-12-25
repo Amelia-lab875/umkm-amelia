@@ -13,6 +13,7 @@
     <a href="index.html" class="font-bold">Oleh Oleh Ketapang</a>
     <button onclick="let m=document.getElementById('mobile-menu'); m.style.display = (m.style.display==='block' ? 'none' : 'block')" class="text-2xl">☰</button>
   </nav>
+  <button id="btn-gelap" class="px-3 py-1 rounded-full border text-xs">Mode Gelap</button>
   <div id="mobile-menu" style="display:none; background:yellow; padding:16px;">
     <a href="index.html" style="display:block; color:black;">Beranda</a>
     <a href="katalog.html" style="display:block; color:black;">Katalog</a>
@@ -41,7 +42,7 @@
     <option value="default">Urutkan</option>
     <option value="murah">Harga Murah</option>
     <option value="mahal">Harga Mahal</option>
-  </select>
+  </select>c 
 </div>
 <p id="jumlah" class="text-sm mt-3">Memuat produk...</p>
 <div id="katalog" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3"></div>
@@ -53,5 +54,16 @@
 </div>
 <footer class="text-center text-[10px] text-gray-400 pb-10">© 2026 Oleh-Oleh Ketapang</footer>
 <script src="assets/js/main.js"></script>
+
+<script>
+document.getElementById('btn-gelap').addEventListener('click', function() {
+  document.documentElement.classList.toggle('dark');
+  if (document.documentElement.classList.contains('dark')) {
+    this.textContent = 'Mode Terang';
+  } else {
+    this.textContent = 'Mode Gelap';
+  }
+});
+</script>
 </body>
 </html>

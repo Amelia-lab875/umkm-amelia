@@ -7,6 +7,7 @@
     <a href="index.html" class="font-bold">Oleh Oleh Ketapang</a>
     <button onclick="let m=document.getElementById('mobile-menu'); m.style.display = (m.style.display==='block' ? 'none' : 'block')" class="text-2xl">☰</button>
   </nav>
+  <button id="btn-gelap" class="px-3 py-1 rounded-full border text-xs">Mode Gelap</button>
   <div id="mobile-menu" style="display:none; background:yellow; padding:16px;">
     <a href="index.html" style="display:block; color:black;">Beranda</a>
     <a href="katalog.html" style="display:block; color:black;">Katalog</a>
@@ -36,5 +37,16 @@
 </main>
 <footer class="text-center text-[10px] text-gray-400 py-10">© 2026 Oleh-Oleh Ketapang</footer>
 <script src="assets/js/main.js"></script>
+
+<script>
+document.getElementById('btn-gelap').addEventListener('click', function() {
+  document.documentElement.classList.toggle('dark');
+  if (document.documentElement.classList.contains('dark')) {
+    this.textContent = 'Mode Terang';
+  } else {
+    this.textContent = 'Mode Gelap';
+  }
+});
+</script>
 </body>
 </html>

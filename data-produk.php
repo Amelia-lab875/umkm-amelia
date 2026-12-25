@@ -1,0 +1,9 @@
+<?php
+$produk = [
+  ["id" => 1, "nama" => "Keripik Pisang Original", "kategori" => "cemilan", "harga" => 25000, "gambar" => "https://img.lazcdn.com/g/ff/kf/S2a308f74333949689cbc1aeda682613fP.jpg_720x720q80.jpg", "deskripsi" => "Renyah, Gurih, Tanpa Pengawet. Keripik pisang renyah khas Ketapang, dibuat dari pisang pilihan."],
+  ["id" => 2, "nama" => "Kue Lapis Legit Ketapang", "kategori" => "kue", "harga" => 35000, "gambar" => "https://i0.wp.com/resepkoki.id/wp-content/uploads/2020/03/Resep-Lapis-Legit.jpg?fit=1079%2C1123&ssl=1", "deskripsi" => "Legit, Manis, Lapis 18. Kue lapis legit lembut berlapis-lapis dengan aroma mentega yang wangi."],
+  ["id" => 3, "nama" => "Sambal Pedas Ketapang", "kategori" => "sambal", "harga" => 20000, "gambar" => "https://asset.kompas.com/crops/XZlmZIZJGhLQaR2uc8UJSK8fqXg=/0x0:1000x667/1200x1200/data/photo/2020/10/04/5f794f9ee502d.jpg", "deskripsi" => "Pedas Nampol Asli. Sambal pedas asli Ketapang dengan cabai segar pilihan."],
+  ["id" => 4, "nama" => "Amplang Ikan Tenggiri", "kategori" => "cemilan", "harga" => 30000, "gambar" => "https://asset.kompas.com/crops/x2lJP1ctgvarGE59mhtXqiPRq8g=/88x115:815x600/1200x800/data/photo/2023/09/11/64fe566a73670.jpeg", "deskripsi" => "Gurih Khas Kalimantan. Amplang ikan tenggiri gurih dan renyah, cemilan khas Kalimantan."],
+  ["id" => 5, "nama" => "Stick Bawang Gurih", "kategori" => "cemilan", "harga" => 15000, "gambar" => "https://cdn0-production-images-kly.akamaized.net/yqxUNZ0tbPM6EgXmQmYFtSoci6s=/0x246:743x665/1200x675/filters:quality(75):strip_icc():format(jpeg)/kly-media-production/medias/3447190/original/012904600_1620098398-shutterstock_1819673399.jpg", "deskripsi" => "Renyah Bawang. Stik bawang gurih dan renyah, cemilan ringan untuk teman ngopi."],
+];
+?>

@@ -2,19 +2,21 @@ let dataProduk = [];
 
 async function loadProduk() {
   try {
-   const res = await fetch('assets/js/produk.json');
-dataProduk = await res.json();
+    const res = await fetch('assets/js/produk.json');
+    dataProduk = await res.json();
     render(dataProduk);
   } catch (error) {
-    document.getElementById('katalog').innerHTML = '<p>Gagal memuat produk. Jalankan lewat localhost / Live Server ya.</p>';
+    var katalog = document.getElementById('katalog');
+    if (katalog) katalog.innerHTML = '<p>Gagal memuat produk. Jalankan lewat localhost / Live Server ya.</p>';
   }
 }
 
 function render(list) {
   const container = document.getElementById('katalog');
+  if (!container) return;
   container.innerHTML = "";
-  document.getElementById('jumlah').textContent = `Menampilkan ${list.length} dari ${dataProduk.length} produk`;
-
+  var jumlah = document.getElementById('jumlah');
+  if (jumlah) jumlah.textContent = `Menampilkan ${list.length} dari ${dataProduk.length} produk`;
   list.forEach(p => {
     container.innerHTML += `
     <article class="bg-white border rounded-xl p-3">
@@ -29,7 +31,6 @@ function olahData() {
   const kata = document.getElementById('search').value.toLowerCase();
   const kategori = document.querySelector('.filter-btn.active')?.dataset.filter || 'semua';
   const urut = document.getElementById('sort').value;
-
   let hasil = dataProduk.filter(p => p.nama.toLowerCase().includes(kata));
   if (kategori !== 'semua') hasil = hasil.filter(p => p.kategori === kategori);
   if (urut === 'murah') hasil = [...hasil].sort((a,b) => a.hargaAngka - b.hargaAngka);
@@ -37,8 +38,11 @@ function olahData() {
   render(hasil);
 }
 
-document.getElementById('search').addEventListener('input', olahData);
-document.getElementById('sort').addEventListener('change', olahData);
+var elSearch = document.getElementById('search');
+var elSort = document.getElementById('sort');
+if (elSearch) elSearch.addEventListener('input', olahData);
+if (elSort) elSort.addEventListener('change', olahData);
+
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -47,9 +51,10 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-loadProduk();
+if (document.getElementById('katalog')) {
+  loadProduk();
+}
 
-// Hamburger menu
 const menuBtn = document.getElementById('menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 if (menuBtn && mobileMenu) {
