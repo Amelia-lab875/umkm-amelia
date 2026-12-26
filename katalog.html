@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katalog - Oleh-Oleh Ketapang</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={darkMode:'class'}</script>
+</head>
+<body class="bg-[#fafafa] dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 transition">
+<header class="bg-white border-b sticky top-0 z-50">
+  <nav class="flex justify-between items-center p-4">
+    <a href="index.html" class="font-bold">Oleh Oleh Ketapang</a>
+    <button onclick="let m=document.getElementById('mobile-menu'); m.style.display = (m.style.display==='block' ? 'none' : 'block')" class="text-2xl">☰</button>
+  </nav>
+  <button id="btn-gelap" class="px-3 py-1 rounded-full border text-xs">Mode Gelap</button>
+  <div id="mobile-menu" style="display:none; background:yellow; padding:16px;">
+    <a href="index.html" style="display:block; color:black;">Beranda</a>
+    <a href="katalog.html" style="display:block; color:black;">Katalog</a>
+    <a href="tentang.html" style="display:block; color:black;">Tentang</a>
+    <a href="kontak.html" style="display:block; color:black;">Kontak</a>
+  </div>
+</header>
+
+<div id="mobile-menu" class="hidden flex flex-col gap-2 p-4 bg-white border-t">
+  <a href="index.html">Beranda</a>
+  <a href="katalog.html">Katalog</a>
+  <a href="tentang.html">Tentang</a>
+  <a href="kontak.html">Kontak</a>
+</div>
+
+<main class="max-w-[1100px] mx-auto p-4 md:p-8">
+ <h2 class="font-bold text-lg mb-2">Produk Lengkap - Klik produk untuk lihat detail</h2>
+
+<input id="search" type="text" placeholder="Cari produk..." class="border p-2 rounded w-full">
+<div class="flex gap-2 mt-3">
+  <button data-filter="semua" class="filter-btn border px-3 py-1 rounded">Semua</button>
+  <button data-filter="cemilan" class="filter-btn border px-3 py-1 rounded">Cemilan</button>
+  <button data-filter="kue" class="filter-btn border px-3 py-1 rounded">Kue</button>
+  <button data-filter="sambal" class="filter-btn border px-3 py-1 rounded">Sambal</button>
+  <select id="sort" class="border px-3 py-1 rounded">
+    <option value="default">Urutkan</option>
+    <option value="murah">Harga Murah</option>
+    <option value="mahal">Harga Mahal</option>
+  </select>c 
+</div>
+<p id="jumlah" class="text-sm mt-3">Memuat produk...</p>
+<div id="katalog" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-3"></div>
+  </div>
+</main>
+
+<div id="modal-galeri" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
+  <div class="bg-white dark:bg-zinc-800 p-6 rounded-lg max-w-sm w-full relative mx-4"><button id="btn-tutup" class="absolute -top-2 -right-2 bg-black text-white w-8 h-8 rounded-full text-xl">&#215;</button><img id="modal-gambar" src="" class="w-full rounded mb-3"><h3 id="modal-nama" class="font-bold text-lg"></h3><p id="modal-harga" class="text-gray-500"></p></div>
+</div>
+<footer class="text-center text-[10px] text-gray-400 pb-10">© 2026 Oleh-Oleh Ketapang</footer>
+<script src="assets/js/main.js"></script>
+
+<script>
+document.getElementById('btn-gelap').addEventListener('click', function() {
+  document.documentElement.classList.toggle('dark');
+  if (document.documentElement.classList.contains('dark')) {
+    this.textContent = 'Mode Terang';
+  } else {
+    this.textContent = 'Mode Gelap';
+  }
+});
+</script>
+</body>
+</html>
